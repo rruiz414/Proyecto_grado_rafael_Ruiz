@@ -1,0 +1,347 @@
+{
+  "por_institucion": {
+    "CORPORACION UNIVERSITARIA DEL CARIBE - CECAR-SINCELEJO": {
+      "n_estudiantes": 1766,
+      "lectura_critica": {
+        "media": 138.5696489241223,
+        "mediana": 137.0,
+        "std": 26.77414647846028,
+        "min": 0.0,
+        "max": 216.0
+      },
+      "razonamiento_cuantitativo": {
+        "media": 125.3969422423556,
+        "mediana": 124.0,
+        "std": 25.47956736781559,
+        "min": 0.0,
+        "max": 225.0
+      },
+      "comunicacion_escrita": {
+        "media": 127.72650056625142,
+        "mediana": 137.0,
+        "std": 51.20966677828571,
+        "min": 0.0,
+        "max": 300.0
+      },
+      "competencias_ciudadanas": {
+        "media": 128.00566251415628,
+        "mediana": 127.0,
+        "std": 28.53352427545226,
+        "min": 0.0,
+        "max": 231.0
+      },
+      "ingles": {
+        "media": 140.60022650056627,
+        "mediana": 138.0,
+        "std": 28.351674160633056,
+        "min": 0.0,
+        "max": 300.0
+      },
+      "global": {
+        "media": 132.06455266138164,
+        "mediana": 132.0,
+        "std": 20.665070103381662
+      }
+    },
+    "CORPORACION UNIVERSITARIA ANTONIO JOSE DE SUCRE - CORPOSUCRE-SINCELEJO": {
+      "n_estudiantes": 559,
+      "lectura_critica": {
+        "media": 135.86583184257603,
+        "mediana": 135.0,
+        "std": 25.986794874784877,
+        "min": 0.0,
+        "max": 202.0
+      },
+      "razonamiento_cuantitativo": {
+        "media": 128.67799642218247,
+        "mediana": 128.0,
+        "std": 24.465982504717324,
+        "min": 70.0,
+        "max": 217.0
+      },
+      "comunicacion_escrita": {
+        "media": 119.72808586762075,
+        "mediana": 129.0,
+        "std": 56.88460099044447,
+        "min": 0.0,
+        "max": 300.0
+      },
+      "competencias_ciudadanas": {
+        "media": 128.52593917710198,
+        "mediana": 128.0,
+        "std": 28.200427494978154,
+        "min": 0.0,
+        "max": 300.0
+      },
+      "ingles": {
+        "media": 136.7262969588551,
+        "mediana": 134.0,
+        "std": 23.385468768544296,
+        "min": 0.0,
+        "max": 214.0
+      },
+      "global": {
+        "media": 129.91055456171736,
+        "mediana": 130.0,
+        "std": 20.428190854589932
+      }
+    },
+    "UNIVERSIDAD DE SUCRE-SINCELEJO": {
+      "n_estudiantes": 819,
+      "lectura_critica": {
+        "media": 155.65567765567766,
+        "mediana": 158.0,
+        "std": 27.906298442931174,
+        "min": 0.0,
+        "max": 230.0
+      },
+      "razonamiento_cuantitativo": {
+        "media": 152.17338217338218,
+        "mediana": 153.0,
+        "std": 26.982050080868188,
+        "min": 74.0,
+        "max": 300.0
+      },
+      "comunicacion_escrita": {
+        "media": 126.5946275946276,
+        "mediana": 141.0,
+        "std": 55.957998311358104,
+        "min": 0.0,
+        "max": 300.0
+      },
+      "competencias_ciudadanas": {
+        "media": 145.8986568986569,
+        "mediana": 148.0,
+        "std": 30.096027821199453,
+        "min": 0.0,
+        "max": 231.0
+      },
+      "ingles": {
+        "media": 150.997557997558,
+        "mediana": 150.0,
+        "std": 27.683462159905474,
+        "min": 0.0,
+        "max": 300.0
+      },
+      "global": {
+        "media": 146.26617826617826,
+        "mediana": 148.0,
+        "std": 21.773786227304125
+      }
+    },
+    "CORPORACION UNIFICADA NACIONAL DE EDUCACION SUPERIOR-CUN-BOGOTÁ D.C.": {
+      "n_estudiantes": 91,
+      "lectura_critica": {
+        "media": 130.06593406593407,
+        "mediana": 128.0,
+        "std": 24.609303659750854,
+        "min": 81.0,
+        "max": 210.0
+      },
+      "razonamiento_cuantitativo": {
+        "media": 121.41758241758242,
+        "mediana": 120.0,
+        "std": 25.07236900302178,
+        "min": 77.0,
+        "max": 177.0
+      },
+      "comunicacion_escrita": {
+        "media": 110.13186813186813,
+        "mediana": 126.0,
+        "std": 56.24375694563971,
+        "min": 0.0,
+        "max": 185.0
+      },
+      "competencias_ciudadanas": {
+        "media": 119.12087912087912,
+        "mediana": 115.0,
+        "std": 27.4848787375633,
+        "min": 68.0,
+        "max": 193.0
+      },
+      "ingles": {
+        "media": 130.1978021978022,
+        "mediana": 130.0,
+        "std": 19.8769658875235,
+        "min": 79.0,
+        "max": 190.0
+      },
+      "global": {
+        "media": 122.1978021978022,
+        "mediana": 123.0,
+        "std": 20.34601778138512
+      }
+    },
+    "FUNDACION UNIVERSITARIA CLARETIANA - UNICLARETIANA-QUIBDO": {
+      "n_estudiantes": 3,
+      "lectura_critica": {
+        "media": 135.0,
+        "mediana": 124.0,
+        "std": 25.357444666211933,
+        "min": 117.0,
+        "max": 164.0
+      },
+      "razonamiento_cuantitativo": {
+        "media": 124.66666666666667,
+        "mediana": 120.0,
+        "std": 26.312227829154512,
+        "min": 101.0,
+        "max": 153.0
+      },
+      "comunicacion_escrita": {
+        "media": 74.0,
+        "mediana": 91.0,
+        "std": 67.1341939699882,
+        "min": 0.0,
+        "max": 131.0
+      },
+      "competencias_ciudadanas": {
+        "media": 140.0,
+        "mediana": 135.0,
+        "std": 48.692915295759406,
+        "min": 94.0,
+        "max": 191.0
+      },
+      "ingles": {
+        "media": 124.33333333333333,
+        "mediana": 126.0,
+        "std": 7.637626158259733,
+        "min": 116.0,
+        "max": 131.0
+      },
+      "global": {
+        "media": 119.66666666666667,
+        "mediana": 108.0,
+        "std": 29.297326385411576
+      }
+    },
+    "ESCUELA SUPERIOR DE ADMINISTRACION PUBLICA-ESAP-BOGOTÁ D.C.": {
+      "n_estudiantes": 54,
+      "lectura_critica": {
+        "media": 139.96296296296296,
+        "mediana": 140.5,
+        "std": 23.847758458774198,
+        "min": 94.0,
+        "max": 199.0
+      },
+      "razonamiento_cuantitativo": {
+        "media": 128.0,
+        "mediana": 122.5,
+        "std": 25.911314640810765,
+        "min": 88.0,
+        "max": 199.0
+      },
+      "comunicacion_escrita": {
+        "media": 119.94444444444444,
+        "mediana": 125.0,
+        "std": 54.77687732344896,
+        "min": 0.0,
+        "max": 300.0
+      },
+      "competencias_ciudadanas": {
+        "media": 130.2037037037037,
+        "mediana": 132.5,
+        "std": 37.68658218238684,
+        "min": 0.0,
+        "max": 206.0
+      },
+      "ingles": {
+        "media": 125.9074074074074,
+        "mediana": 129.0,
+        "std": 32.46494104299632,
+        "min": 0.0,
+        "max": 195.0
+      },
+      "global": {
+        "media": 128.8148148148148,
+        "mediana": 129.5,
+        "std": 23.7741528222961
+      }
+    },
+    "UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA UNAD-BOGOTÁ D.C.": {
+      "n_estudiantes": 1,
+      "lectura_critica": {
+        "media": 106.0,
+        "mediana": 106.0,
+        "std": null,
+        "min": 106.0,
+        "max": 106.0
+      },
+      "razonamiento_cuantitativo": {
+        "media": 95.0,
+        "mediana": 95.0,
+        "std": null,
+        "min": 95.0,
+        "max": 95.0
+      },
+      "comunicacion_escrita": {
+        "media": 114.0,
+        "mediana": 114.0,
+        "std": null,
+        "min": 114.0,
+        "max": 114.0
+      },
+      "competencias_ciudadanas": {
+        "media": 110.0,
+        "mediana": 110.0,
+        "std": null,
+        "min": 110.0,
+        "max": 110.0
+      },
+      "ingles": {
+        "media": 117.0,
+        "mediana": 117.0,
+        "std": null,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "global": {
+        "media": 108.0,
+        "mediana": 108.0,
+        "std": null
+      }
+    }
+  },
+  "sucre_global": {
+    "n_estudiantes": 3293,
+    "n_instituciones": 7,
+    "lectura_critica_media": 142.13483146067415,
+    "razonamiento_cuantitativo_media": 132.53628909808685,
+    "comunicacion_escrita_media": 125.42028545399332,
+    "competencias_ciudadanas_media": 132.34011539629518,
+    "ingles_media": 141.9781354388096,
+    "punt_global_media": 134.8864257515943
+  },
+  "valor_agregado": {
+    "CORPORACION UNIVERSITARIA DEL CARIBE - CECAR-SINCELEJO": {
+      "vae": -1.2981310487341677e-14,
+      "vae_std": 19.410498202819813,
+      "n": 1699,
+      "r_squared": 0.027192131750205677
+    },
+    "CORPORACION UNIVERSITARIA ANTONIO JOSE DE SUCRE - CORPOSUCRE-SINCELEJO": {
+      "vae": -8.521316904179629e-15,
+      "vae_std": 20.045250925254685,
+      "n": 547,
+      "r_squared": 0.002181580736927655
+    },
+    "UNIVERSIDAD DE SUCRE-SINCELEJO": {
+      "vae": 1.2710329683162041e-15,
+      "vae_std": 20.436661733755944,
+      "n": 805,
+      "r_squared": 0.044877660279292436
+    },
+    "CORPORACION UNIFICADA NACIONAL DE EDUCACION SUPERIOR-CUN-BOGOTÁ D.C.": {
+      "vae": -9.682120794972794e-15,
+      "vae_std": 20.338866785558615,
+      "n": 91,
+      "r_squared": 0.0007028145975714602
+    },
+    "ESCUELA SUPERIOR DE ADMINISTRACION PUBLICA-ESAP-BOGOTÁ D.C.": {
+      "vae": 5.572884202040001e-15,
+      "vae_std": 21.835476303899068,
+      "n": 51,
+      "r_squared": 0.001155534583630893
+    }
+  }
+}

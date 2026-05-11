@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Análisis de Valor Agregado Educativo - Sucre</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+        
+        .stats-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #1e293b;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin-top: 20px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        thead {
+            background: #f1f5f9;
+        }
+        
+        th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            padding: 16px;
+            font-size: 15px;
+            color: #334155;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        tr:hover {
+            background: #f8fafc;
+        }
+        
+        .rank-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+        
+        .rank-top {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .rank-normal {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+        
+        .vae-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-block;
+        }
+        
+        .vae-positive {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .vae-negative {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 24px;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-details {
+            background: #fee2e2;
+            border: 2px solid #ef4444;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px;
+            color: #991b1b;
+            font-family: monospace;
+            font-size: 14px;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .error-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading" class="loading">
+        <div>
+            <div class="spinner"></div>
+            Cargando sistema de análisis...
+        </div>
+    </div>
+
+    <div id="app" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1>Sistema de Análisis de Valor Agregado Educativo</h1>
+                <div class="subtitle">Departamento de Sucre • Pruebas Saber Pro 2022</div>
+                <div class="stats-grid" id="global-stats"></div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Sección: Competencias Departamentales -->
+            <div class="section">
+                <h2 class="section-title">📈 Competencias Promedio Departamentales</h2>
+                <div class="chart-container">
+                    <canvas id="competenciasChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Sección: Valor Agregado -->
+            <div class="section">
+                <h2 class="section-title">🎯 Ranking de Valor Agregado Institucional</h2>
+                <div class="table-container">
+                    <table id="vaeTable">
+                        <thead>
+                            <tr>
+                                <th>Ranking</th>
+                                <th>Institución</th>
+                                <th>VAE (puntos)</th>
+                                <th>Estudiantes</th>
+                                <th>R²</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vaeTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sección: Comparación por Institución -->
+            <div class="section">
+                <h2 class="section-title">📊 Comparación de Desempeño Institucional</h2>
+                <div class="chart-container">
+                    <canvas id="comparacionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p style="margin: 0 0 10px 0; font-size: 16px;">
+                <strong>Universidad Nacional Abierta y a Distancia - UNAD</strong>
+            </p>
+            <p style="margin: 0; opacity: 0.7; font-size: 14px;">
+                Proyecto de Grado • Ingeniería de Sistemas • Rafael Roberto Ruiz Escorcia
+            </p>
+            <p style="margin: 10px 0 0 0; opacity: 0.7; font-size: 14px;">
+                Datos: ICFES Saber Pro 2022 • Departamento de Sucre
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Usar ruta relativa en lugar de absoluta
+        const API_URL = '/api';
+        
+        // Fetch data con mejor manejo de errores
+        async function fetchData() {
+            try {
+                console.log('🔍 Intentando cargar datos desde:', API_URL);
+                
+                const [globalRes, instRes, vaeRes, compRes] = await Promise.all([
+                    fetch(`${API_URL}/stats/global`),
+                    fetch(`${API_URL}/stats/instituciones`),
+                    fetch(`${API_URL}/valor-agregado`),
+                    fetch(`${API_URL}/competencias/comparacion`)
+                ]);
+
+                console.log('📡 Respuestas recibidas:', {
+                    global: globalRes.status,
+                    instituciones: instRes.status,
+                    vae: vaeRes.status,
+                    comparacion: compRes.status
+                });
+
+                // Verificar si alguna respuesta falló
+                if (!globalRes.ok) {
+                    throw new Error(`Error en /stats/global: ${globalRes.status} ${globalRes.statusText}`);
+                }
+                if (!instRes.ok) {
+                    throw new Error(`Error en /stats/instituciones: ${instRes.status} ${instRes.statusText}`);
+                }
+                if (!vaeRes.ok) {
+                    throw new Error(`Error en /valor-agregado: ${vaeRes.status} ${vaeRes.statusText}`);
+                }
+                if (!compRes.ok) {
+                    throw new Error(`Error en /competencias/comparacion: ${compRes.status} ${compRes.statusText}`);
+                }
+
+                const globalStats = await globalRes.json();
+                const instStats = await instRes.json();
+                const vaeData = await vaeRes.json();
+                const compData = await compRes.json();
+
+                console.log('✅ Datos parseados correctamente');
+
+                renderDashboard(globalStats, instStats, vaeData, compData);
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+            } catch (error) {
+                console.error('❌ Error al cargar datos:', error);
+                
+                // Mostrar error detallado
+                document.getElementById('loading').innerHTML = `
+                    <div style="text-align: center; max-width: 800px;">
+                        <div style="font-size: 48px; margin-bottom: 20px;">⚠️</div>
+                        <div style="font-size: 24px; margin-bottom: 20px;">Error al cargar datos</div>
+                        <div class="error-details">
+                            <div class="error-title">Detalles del error:</div>
+                            <div>${error.message}</div>
+                            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #991b1b;">
+                                <strong>Diagnóstico:</strong><br>
+                                • URL del API: ${window.location.origin}${API_URL}<br>
+                                • Método de carga: ${window.location.protocol}//${window.location.host}<br>
+                                • Navegador: ${navigator.userAgent.substring(0, 50)}...
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px; font-size: 16px;">
+                            <strong>Posibles soluciones:</strong><br>
+                            <div style="text-align: left; max-width: 600px; margin: 20px auto; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                                1. Verifique que el backend esté ejecutándose (python app.py)<br>
+                                2. Verifique que los archivos sucre_analysis.json y sucre_data.csv existan<br>
+                                3. Abra la consola del navegador (F12) para ver más detalles<br>
+                                4. Intente acceder directamente a: <a href="/api/health" style="color: #fff; text-decoration: underline;">/api/health</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderDashboard(globalStats, instStats, vaeData, compData) {
+            // Render global stats
+            document.getElementById('global-stats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">${globalStats.n_estudiantes.toLocaleString()}</div>
+                    <div class="stat-label">Estudiantes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏛️</div>
+                    <div class="stat-value">${globalStats.n_instituciones}</div>
+                    <div class="stat-label">Instituciones</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value">${globalStats.punt_global_media.toFixed(1)}</div>
+                    <div class="stat-label">Puntaje Global</div>
+                </div>
+            `;
+
+            // Render competencias chart
+            const ctxComp = document.getElementById('competenciasChart').getContext('2d');
+            new Chart(ctxComp, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'Lectura Crítica',
+                        'Razonamiento Cuantitativo',
+                        'Comunicación Escrita',
+                        'Competencias Ciudadanas',
+                        'Inglés'
+                    ],
+                    datasets: [{
+                        label: 'Puntaje Promedio',
+                        data: [
+                            globalStats.lectura_critica_media,
+                            globalStats.razonamiento_cuantitativo_media,
+                            globalStats.comunicacion_escrita_media,
+                            globalStats.competencias_ciudadanas_media,
+                            globalStats.ingles_media
+                        ],
+                        backgroundColor: [
+                            '#2563eb',
+                            '#7c3aed',
+                            '#10b981',
+                            '#f59e0b',
+                            '#ec4899'
+                        ],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 200
+                        }
+                    }
+                }
+            });
+
+            // Render VAE table
+            const tbody = document.getElementById('vaeTableBody');
+            tbody.innerHTML = vaeData.map((item, index) => `
+                <tr>
+                    <td>
+                        <div class="rank-badge ${index < 3 ? 'rank-top' : 'rank-normal'}">
+                            ${index + 1}
+                        </div>
+                    </td>
+                    <td style="font-weight: 500;">
+                        ${item.institucion.substring(0, 50)}${item.institucion.length > 50 ? '...' : ''}
+                    </td>
+                    <td>
+                        <span class="vae-badge ${item.vae >= 0 ? 'vae-positive' : 'vae-negative'}">
+                            ${item.vae >= 0 ? '+' : ''}${item.vae.toFixed(2)}
+                        </span>
+                    </td>
+                    <td>${item.n_estudiantes}</td>
+                    <td>${(item.r_squared * 100).toFixed(1)}%</td>
+                </tr>
+            `).join('');
+
+            // Render comparacion chart
+            const institutions = Object.keys(compData).slice(0, 5);
+            const competencias = ['lectura_critica', 'razonamiento_cuantitativo', 'comunicacion_escrita', 'competencias_ciudadanas', 'ingles'];
+            const competenciasLabels = ['Lectura Crítica', 'Razonamiento', 'Comunicación', 'Ciudadanas', 'Inglés'];
+            
+            const ctxComp2 = document.getElementById('comparacionChart').getContext('2d');
+            new Chart(ctxComp2, {
+                type: 'radar',
+                data: {
+                    labels: competenciasLabels,
+                    datasets: institutions.map((inst, index) => ({
+                        label: inst.substring(0, 30),
+                        data: competencias.map(comp => compData[inst][comp]),
+                        borderColor: ['#2563eb', '#7c3aed', '#10b981', '#f59e0b', '#ec4899'][index],
+                        backgroundColor: ['#2563eb', '#7c3aed', '#10b981', '#f59e0b', '#ec4899'][index] + '25',
+                        borderWidth: 2
+                    }))
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 200
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize
+        console.log('🚀 Iniciando aplicación...');
+        console.log('📍 URL actual:', window.location.href);
+        console.log('📡 API base:', window.location.origin + API_URL);
+        
+        fetchData();
+    </script>
+</body>
+</html>

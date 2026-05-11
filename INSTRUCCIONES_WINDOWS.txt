@@ -1,0 +1,162 @@
+# GUÍA RÁPIDA - WINDOWS
+# Sistema de Valor Agregado Educativo - Sucre
+
+═══════════════════════════════════════════════════════════════
+ PROBLEMA RESUELTO ✅
+═══════════════════════════════════════════════════════════════
+
+Las rutas han sido corregidas para funcionar en Windows.
+Ahora los archivos buscan datos en el MISMO directorio donde están.
+
+═══════════════════════════════════════════════════════════════
+ PASO 1: ORGANIZAR ARCHIVOS
+═══════════════════════════════════════════════════════════════
+
+Coloque TODOS estos archivos en la MISMA carpeta:
+
+✅ data_processor.py
+✅ app.py
+✅ index.html
+✅ Examen_Saber_Pro_Genericas_2022.txt  ← ¡IMPORTANTE!
+
+Ejemplo de estructura:
+H:\Mi unidad\UNAD\ESTUDIANTE\PROYECTO DE GRADO\Fase 4\files\
+    ├── data_processor.py
+    ├── app.py
+    ├── index.html
+    └── Examen_Saber_Pro_Genericas_2022.txt
+
+
+═══════════════════════════════════════════════════════════════
+ PASO 2: INSTALAR DEPENDENCIAS (Solo la primera vez)
+═══════════════════════════════════════════════════════════════
+
+Abra el CMD o PowerShell en la carpeta y ejecute:
+
+pip install flask flask-cors pandas scipy
+
+
+═══════════════════════════════════════════════════════════════
+ PASO 3: PROCESAR DATOS
+═══════════════════════════════════════════════════════════════
+
+python data_processor.py
+
+Esto generará:
+✅ sucre_analysis.json (estadísticas)
+✅ sucre_data.csv (datos limpios)
+
+
+═══════════════════════════════════════════════════════════════
+ PASO 4: INICIAR SERVIDOR
+═══════════════════════════════════════════════════════════════
+
+python app.py
+
+Verá:
+🚀 Sistema de Valor Agregado Educativo - Backend API
+📊 Datos cargados:
+   • Estudiantes: 3,293
+   • Instituciones: 7
+🌐 API iniciando en http://localhost:5000
+
+
+═══════════════════════════════════════════════════════════════
+ PASO 5: VER EL DASHBOARD
+═══════════════════════════════════════════════════════════════
+
+Abra su navegador en:
+
+http://localhost:5000
+
+Verá el dashboard interactivo con:
+✅ Estadísticas globales
+✅ Gráfico de competencias
+✅ Ranking de valor agregado
+✅ Comparación institucional
+
+
+═══════════════════════════════════════════════════════════════
+ SOLUCIÓN DE PROBLEMAS
+═══════════════════════════════════════════════════════════════
+
+ERROR: "No such file or directory"
+→ Verifique que TODOS los archivos estén en la MISMA carpeta
+→ Especialmente 'Examen_Saber_Pro_Genericas_2022.txt'
+
+ERROR: "No module named 'flask'"
+→ Ejecute: pip install flask flask-cors pandas scipy
+
+ERROR: "Address already in use"
+→ Cierre cualquier programa usando el puerto 5000
+→ O cambie el puerto en app.py (última línea): port=5001
+
+ERROR: "Datos no disponibles"
+→ Ejecute primero: python data_processor.py
+→ Verifique que se crearon sucre_analysis.json y sucre_data.csv
+
+
+═══════════════════════════════════════════════════════════════
+ COMANDOS ÚTILES
+═══════════════════════════════════════════════════════════════
+
+# Ver contenido de la carpeta actual
+dir
+
+# Navegar a la carpeta del proyecto
+cd "H:\Mi unidad\UNAD\ESTUDIANTE\PROYECTO DE GRADO\Fase 4\files"
+
+# Verificar Python instalado
+python --version
+
+# Verificar pip instalado
+pip --version
+
+# Detener el servidor
+Ctrl + C (en la ventana donde corre python app.py)
+
+
+═══════════════════════════════════════════════════════════════
+ ESTRUCTURA FINAL DE ARCHIVOS (Después de ejecutar)
+═══════════════════════════════════════════════════════════════
+
+files\
+    ├── Examen_Saber_Pro_Genericas_2022.txt  (original)
+    ├── data_processor.py                    (script Python)
+    ├── app.py                                (backend API)
+    ├── index.html                            (frontend)
+    ├── sucre_analysis.json                   (generado ✅)
+    └── sucre_data.csv                        (generado ✅)
+
+
+═══════════════════════════════════════════════════════════════
+ PARA EL VIDEO DE DEMOSTRACIÓN
+═══════════════════════════════════════════════════════════════
+
+1. Abra el CMD en la carpeta del proyecto
+2. Ejecute: python app.py
+3. Abra el navegador en http://localhost:5000
+4. Grabe la pantalla mostrando:
+   • Las estadísticas globales
+   • El gráfico de competencias
+   • La tabla de valor agregado
+   • El gráfico radar comparativo
+5. Explique los resultados mientras navega
+
+
+═══════════════════════════════════════════════════════════════
+ CONTACTO
+═══════════════════════════════════════════════════════════════
+
+Si tiene problemas, verifique:
+1. ¿Todos los archivos en la misma carpeta? ✓
+2. ¿Python instalado (python --version)? ✓
+3. ¿Dependencias instaladas (pip list)? ✓
+4. ¿data_processor.py ejecutado primero? ✓
+5. ¿Archivos .json y .csv generados? ✓
+
+═══════════════════════════════════════════════════════════════
+
+Proyecto de Grado - Ingeniería de Sistemas - UNAD
+Rafael Roberto Ruiz Escorcia
+Mayo 2026
